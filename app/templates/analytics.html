@@ -1,0 +1,53 @@
+<!-- ========================================================================== -->
+<!-- FILE: app/templates/analytics.html -->
+<!-- ========================================================================== -->
+
+{% extends "base.html" %}
+
+{% block title %}Analytics - CricPRO-X{% endblock %}
+
+{% block extra_css %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-6 mb-4">
+        <!-- Wagon Wheel -->
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Wagon Wheel</h5>
+            </div>
+            <div class="card-body text-center">
+                <canvas id="wagonWheelCanvas" width="400" height="400"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6 mb-4">
+        <!-- Manhattan Chart -->
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Manhattan (Runs per Over)</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="manhattanChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-12 mb-4">
+        <!-- Worm Graph -->
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Worm Graph (Run Progression)</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="wormChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/analytics.js') }}"></script>
+{% endblock %}

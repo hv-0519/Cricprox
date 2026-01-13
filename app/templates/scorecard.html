@@ -1,0 +1,90 @@
+<!-- ========================================================================== -->
+<!-- FILE: app/templates/scorecard.html -->
+<!-- ========================================================================== -->
+
+{% extends "base.html" %}
+
+{% block title %}Scorecard - CricPRO-X{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h4 class="mb-0">{{ match.team_a.name }} vs {{ match.team_b.name }}</h4>
+        <p class="text-muted mb-0">{{ match.venue }} | {{ match.match_date }}</p>
+    </div>
+    <div class="card-body">
+        <!-- Innings Tabs -->
+        <ul class="nav nav-tabs" role="tablist">
+            <li class="nav-item">
+                <a class="nav-link active" data-bs-toggle="tab" href="#innings1">
+                    1st Innings
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="tab" href="#innings2">
+                    2nd Innings
+                </a>
+            </li>
+        </ul>
+
+        <div class="tab-content mt-3">
+            <!-- 1st Innings -->
+            <div id="innings1" class="tab-pane fade show active">
+                <h5>{{ match.team_a.name }} - 185/6 (20 overs)</h5>
+                
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Batsman</th>
+                            <th>R</th>
+                            <th>B</th>
+                            <th>4s</th>
+                            <th>6s</th>
+                            <th>SR</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Rohit Sharma <span class="text-muted">c Dhoni b Jadeja</span></td>
+                            <td>65</td>
+                            <td>42</td>
+                            <td>7</td>
+                            <td>3</td>
+                            <td>154.76</td>
+                        </tr>
+                        <!-- More rows -->
+                    </tbody>
+                </table>
+
+                <h6 class="mt-4">Bowling</h6>
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Bowler</th>
+                            <th>O</th>
+                            <th>R</th>
+                            <th>W</th>
+                            <th>Econ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Deepak Chahar</td>
+                            <td>4.0</td>
+                            <td>32</td>
+                            <td>2</td>
+                            <td>8.00</td>
+                        </tr>
+                        <!-- More rows -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 2nd Innings -->
+            <div id="innings2" class="tab-pane fade">
+                <p class="text-muted">Yet to bat</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

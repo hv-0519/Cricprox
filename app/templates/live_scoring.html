@@ -1,0 +1,84 @@
+<!-- ========================================================================== -->
+<!-- FILE: app/templates/live_scoring.html -->
+<!-- ========================================================================== -->
+
+{% extends "base.html" %}
+
+{% block title %}Live Scoring - CricPRO-X{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8">
+        <!-- Score Display -->
+        <div class="card mb-4">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0" id="match-title">Match Name</h4>
+            </div>
+            <div class="card-body text-center">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h2 id="team-batting">Team Batting</h2>
+                        <h1 class="display-1" id="current-score">0/0</h1>
+                        <p class="lead" id="current-overs">(0.0 overs)</p>
+                    </div>
+                    <div class="col-md-6">
+                        <div id="win-probability" class="mt-4">
+                            <h5>Win Probability</h5>
+                            <div class="progress" style="height: 30px;">
+                                <div class="progress-bar bg-success" id="win-prob-bar" 
+                                     role="progressbar" style="width: 50%">50%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Commentary -->
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Ball-by-Ball Commentary</h5>
+            </div>
+            <div class="card-body">
+                <div id="commentary" style="max-height: 500px; overflow-y: auto;">
+                    <!-- Live commentary here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <!-- Current Partnership -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">Current Partnership</h5>
+            </div>
+            <div class="card-body">
+                <p id="partnership-runs" class="mb-1">
+                    <strong>42 runs</strong> off 28 balls
+                </p>
+                <hr>
+                <div id="batsmen">
+                    <p>Batsman 1: <strong>35* (22)</strong></p>
+                    <p>Batsman 2: <strong>7* (6)</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Overs -->
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Recent Overs</h5>
+            </div>
+            <div class="card-body">
+                <div id="recent-overs">
+                    <p>Over 15: <span class="badge bg-secondary">1 4 6 1 0 2</span> (14 runs)</p>
+                    <p>Over 14: <span class="badge bg-secondary">0 1 1 0 4 1</span> (7 runs)</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/liveline.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,117 @@
+<!-- ========================================================================== -->
+<!-- FILE: app/templates/index.html -->
+<!-- ========================================================================== -->
+
+{% extends "base.html" %}
+
+{% block title %}Home - CricPRO-X{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8">
+        <!-- Live Matches -->
+        <div class="card mb-4">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-dot-circle blink"></i> Live Matches
+                </h5>
+            </div>
+            <div class="card-body" id="live-matches">
+                <div class="text-center">
+                    <div class="spinner-border" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Matches -->
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Recent Matches</h5>
+            </div>
+            <div class="card-body" id="recent-matches">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <!-- Upcoming Matches -->
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Upcoming Matches</h5>
+            </div>
+            <div class="card-body" id="upcoming-matches">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Fantasy Leaderboard -->
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">Fantasy Leaders</h5>
+            </div>
+            <div class="card-body">
+                <div class="list-group list-group-flush">
+                    <div class="list-group-item d-flex justify-content-between">
+                        <span>Virat Kohli</span>
+                        <span class="badge bg-success">89 pts</span>
+                    </div>
+                    <div class="list-group-item d-flex justify-content-between">
+                        <span>Jasprit Bumrah</span>
+                        <span class="badge bg-success">76 pts</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Load matches
+async function loadMatches() {
+    try {
+        const response = await fetch('/api/matches?status=LIVE');
+        const data = await response.json();
+        
+        const container = document.getElementById('live-matches');
+        
+        if (data.matches.length === 0) {
+            container.innerHTML = '<p class="text-muted">No live matches at the moment</p>';
+            return;
+        }
+        
+        container.innerHTML = data.matches.map(match => `
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h6>${match.team_a.name} vs ${match.team_b.name}</h6>
+                    <p class="mb-1">
+                        <strong>${match.current_state.score}/${match.current_state.wickets}</strong>
+                        <span class="text-muted">(${match.current_state.overs} overs)</span>
+                    </p>
+                    <a href="/live/${match.id}" class="btn btn-sm btn-primary">
+                        Watch Live <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        `).join('');
+    } catch (error) {
+        console.error('Error loading matches:', error);
+    }
+}
+
+loadMatches();
+setInterval(loadMatches, 10000); // Refresh every 10 seconds
+</script>
+
+<style>
+@keyframes blink {
+    0%, 50%, 100% { opacity: 1; }
+    25%, 75% { opacity: 0.5; }
+}
+.blink {
+    animation: blink 1.5s infinite;
+}
+</style>
+{% endblock %}
